@@ -1,0 +1,7 @@
+{
+  "name": "hats-off",
+  "private": true,
+  "type": "module",
+  "scripts": { "data": "node tools/build.mjs", "test": "node --test" },
+  "engines": { "node": ">=24" }
+}

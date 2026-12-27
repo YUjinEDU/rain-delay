@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hats Off · Rain Delay</title>
+<meta name="description" content="Stand in a street crowd of the 1910s and follow a real World Series game on a board, pitch by pitch.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23f2a93b' d='M0 0h32v32H0z'/><path fill='%2313191c' d='M2 22q14 6 28 0-3-1-5-1C26 10 22 6 16 6S6 10 7 21q-2 0-5 1'/></svg>">
+<link rel="preload" href="fonts/LeagueGothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<body>
+<canvas id="back" aria-hidden="true"></canvas>
+<canvas id="front" aria-hidden="true"></canvas>
+<!-- The words are in js/words.js, in both languages. -->
+<header>
+  <h1 id="title">Hats Off</h1>
+  <p id="place">&nbsp;</p>
+  <p id="scene"></p>
+  <p id="replay"></p>
+  <p id="series"></p>
+  <a id="lang" href="?lang=ko"></a>
+</header>
+<main>
+  <p id="call"></p>
+  <p id="stakes"></p>
+  <p id="said" aria-live="polite"></p>
+</main>
+<div id="controls">
+  <p><span id="soon"></span> <a id="other" href="#1912"></a></p>
+  <button id="sound" type="button" aria-pressed="false"></button>
+</div>
+<footer>
+  <nav id="links"><a id="home" href="../"></a> · <a id="lights" href="../lights-out/"></a> · <a id="numbers" href="../by-the-numbers/"></a> · <a href="https://github.com/YUjinEDU/rain-delay">GitHub</a></nav>
+  <p id="note"></p>
+  <p id="credit" lang="en">The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".</p>
+</footer>
+<noscript><p>This page draws with JavaScript.</p><p lang="ko">이 페이지를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+<script type="module" src="js/main.js"></script>

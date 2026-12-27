@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c3150">
+<title>Lights Out · Rain Delay</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 15 1 7a10 10 0 0 1 14 0z' fill='%234f9e58'/><path d='m8 7 4 4-4 4-4-4z' fill='%23dc9f6b'/></svg>">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<!-- The words are in strings.js. data-t names the text of an element, data-label its aria-label. -->
+<body>
+<main>
+  <header>
+    <h1 data-t="name"></h1>
+    <p id="about"></p>
+    <div id="corner">
+      <button id="tonight" data-t="tonight" disabled></button>
+      <button id="explain" data-label="explain" disabled>?</button>
+      <button id="lang"></button>
+    </div>
+  </header>
+
+  <section id="intro" data-label="explain" hidden>
+    <div id="demo" aria-hidden="true">
+      <canvas></canvas>
+      <p></p>
+    </div>
+    <div id="told">
+      <p id="rule"></p>
+      <p id="scene"></p>
+      <h2 id="question" data-t="question"></h2>
+      <div id="choices" role="group" aria-labelledby="question"></div>
+      <button id="just" data-t="justWatch"></button>
+      <button id="go-on" data-t="goOn"></button>
+    </div>
+  </section>
+
+  <div id="stage">
+    <canvas id="wall" tabindex="0" role="application"></canvas>
+    <p id="tip" aria-live="polite" hidden></p>
+  </div>
+
+  <section id="board" data-label="progress">
+    <p id="lit"><b></b> <span data-t="stillLit"></span></p>
+    <div id="count">
+      <p id="batter"></p>
+      <ol id="outs" aria-hidden="true"></ol>
+    </div>
+    <p id="call" aria-live="polite"></p>
+    <div id="controls">
+      <button id="next" hidden></button>
+      <button id="pause" hidden></button>
+      <button id="back" hidden></button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <nav data-label="links"><a href="../" data-t="home"></a> · <a href="../hats-off/" data-t="street"></a> · <a href="../by-the-numbers/" data-t="numbers"></a> · <a href="https://github.com/YUjinEDU/rain-delay">GitHub</a></nav>
+  <p data-t="real"></p>
+  <p id="scores" hidden><span data-t="scores"></span> <a href="http://gdx.mlb.com/components/copyright.txt" data-t="copyright"></a></p>
+  <p lang="en">The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".</p>
+</footer>
+
+<dialog id="card" aria-labelledby="card-title">
+  <div id="play"><canvas></canvas></div>
+  <div id="story">
+    <h2 id="card-title"></h2>
+    <p id="card-who"></p>
+    <p id="card-end"></p>
+    <p id="card-words"></p>
+    <p id="card-code"><span data-t="shorthand"></span> <code></code> <a data-t="seeIt"></a></p>
+    <p id="card-note" hidden></p>
+    <div id="card-controls">
+      <button id="earlier" data-t="earlier"></button><button id="later" data-t="later"></button><button id="again" data-t="playAgain"></button><button id="close" data-t="close"></button>
+    </div>
+  </div>
+</dialog>
+<noscript>This page draws with JavaScript. <span lang="ko">이 페이지는 자바스크립트로 그려요.</span></noscript>
+</body>
+</html>

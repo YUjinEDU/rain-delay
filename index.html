@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#a9bcc4">
+<title>Rain Delay: for baseball fans, when there is no game</title>
+<meta name="description" content="Three small things for baseball fans, made from the play-by-play of real games. Free, in the browser, no account.">
+<meta property="og:title" content="Rain Delay">
+<meta property="og:description" content="For baseball fans, when there is no game. Three small things made from real games.">
+<meta property="og:image" content="https://yujinedu.github.io/rain-delay/media/rain-delay.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23a9bcc4' d='M0 0h32v32H0z'/><path fill='none' stroke='%2313233b' stroke-width='2.5' d='M16 16v9a3 3 0 0 0 6 0'/><path fill='%23ffd400' d='M3 17a13 13 0 0 1 26 0q-3-3-6.5 0-3-3-6.5 0-3-3-6.5 0-3-3-6.5 0'/></svg>">
+<link rel="preload" href="lights-out/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="front.css">
+<script type="module">
+  import { lang, languageSwitch } from './shared/lang.js';
+  languageSwitch(document.getElementById('lang'));
+  if (lang === 'ko') document.title = '야구 없는 날: 야구팬이 할 것 세 가지';
+</script>
+</head>
+<!-- Both languages are in the page; front.css shows the one named by <html lang>. New Korean letters: lights-out/fonts/cut.sh. -->
+<body>
+<header>
+  <a id="lang" href="?lang=ko" lang="ko">한국어</a>
+  <h1><span lang="en">Rain Delay</span><span lang="ko">야구 없는 날</span></h1>
+  <p><span lang="en">For baseball fans, when there is no game. Here are three things to do. All of them are made from real games.</span>
+    <span lang="ko">오늘은 경기가 없나요? 야구팬이 할 것 세 가지가 있어요. 모두 실제 경기 기록으로 만들었어요.</span></p>
+  <svg viewBox="0 0 1600 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <pattern id="seats" width="64" height="58" patternUnits="userSpaceOnUse"><path fill="#2c4a68" d="M0 44h64v14H0z"/><path fill="#48708f" d="M8 12q0-8 8-8h32q8 0 8 8v30H8z"/><path fill="#3a5d7c" d="M8 34h48v10H8z"/></pattern>
+      <pattern id="drops" width="90" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(14)"><path stroke="#f3f7f6" stroke-width="2.5" stroke-linecap="round" d="M12 8v26M58 62v26M34 92v18M80 20v18"/></pattern>
+    </defs>
+    <path fill="#2c4a68" d="M0 84h1600v176H0z"/>
+    <path fill="url(#seats)" d="M0 87h1600v173H0z"/>
+    <g transform="translate(1166 0)">
+      <path fill="#13233b" d="M-24 176q0-34 24-34t24 34v34h-48z"/><circle cx="0" cy="128" r="15" fill="#e8b49c"/><path fill="#c8261c" d="M-16 126a16 16 0 0 1 32 0l10 1v3h-42z"/>
+      <path fill="none" stroke="#13233b" stroke-width="5" d="M30 176V70"/>
+      <path fill="#ffd400" d="M-62 92a92 88 0 0 1 184 0q-16-15-31 0-15-15-31 0-15-15-30 0-15-15-31 0-15-15-30 0-16-15-31 0"/>
+      <path fill="#e3b800" d="M30 4a92 88 0 0 1 92 88q-16-15-31 0Q88 34 30 4"/>
+    </g>
+  </svg>
+  <svg id="rain" aria-hidden="true"><rect width="100%" height="200%" fill="url(#drops)"/></svg>
+</header>
+<main>
+  <a href="lights-out/">
+    <picture lang="en"><source srcset="media/lights-out.png" media="(prefers-reduced-motion)"><img src="media/lights-out.gif" width="390" height="560" alt="" loading="lazy"></picture>
+    <picture lang="ko"><source srcset="media/lights-out.ko.png" media="(prefers-reduced-motion)"><img src="media/lights-out.ko.gif" width="390" height="560" alt="" loading="lazy"></picture>
+    <h2><span lang="en">Lights Out</span><span lang="ko">마지막 불빛</span></h2>
+    <p><span lang="en"><b>Guess how many of 4,860 tries at a perfect game make it.</b> Then watch a whole season go dark in 90 seconds. If a game is on right now, press Tonight and watch that one.</span>
+      <span lang="ko"><b>퍼펙트게임 도전 4,860번 중 몇 번이 성공할까요?</b> 맞혀 본 다음, 한 시즌의 불이 꺼지는 90초를 보세요. 지금 열리는 경기가 있으면 “오늘 밤”을 눌러 보세요.</span></p>
+  </a>
+  <a href="hats-off/#1912">
+    <picture lang="en"><source srcset="media/hats-off.png" media="(prefers-reduced-motion)"><img src="media/hats-off.gif" width="390" height="560" alt="" loading="lazy"></picture>
+    <picture lang="ko"><source srcset="media/hats-off.ko.png" media="(prefers-reduced-motion)"><img src="media/hats-off.ko.gif" width="390" height="560" alt="" loading="lazy"></picture>
+    <h2><span lang="en">Hats Off</span><span lang="ko">모자를 던져라</span></h2>
+    <p><span lang="en"><b>Follow the World Series from the street, before radio.</b> You don’t know who wins, and the crowd tells you how it is going. Start with the last inning of 1912. It takes two minutes.</span>
+      <span lang="ko"><b>라디오도 없던 때의 월드시리즈를 거리에서 따라가 보세요.</b> 누가 이길지는 몰라요. 모자가 소식을 알려 줘요. 1912년의 마지막 이닝부터 시작해요. 2분이면 돼요.</span></p>
+  </a>
+  <a href="by-the-numbers/">
+    <picture lang="en"><source srcset="media/by-the-numbers.png" media="(prefers-reduced-motion)"><img src="media/by-the-numbers.gif" width="390" height="560" alt="" loading="lazy"></picture>
+    <picture lang="ko"><source srcset="media/by-the-numbers.ko.png" media="(prefers-reduced-motion)"><img src="media/by-the-numbers.ko.gif" width="390" height="560" alt="" loading="lazy"></picture>
+    <h2><span lang="en">By the Numbers</span><span lang="ko">숫자들의 수비</span></h2>
+    <p><span lang="en"><b>Turn a double play. Then find a play that never happened in 13,214 real games.</b> Press the fielders’ numbers, or type any play from a scorebook, and see how often it was made.</span>
+      <span lang="ko"><b>병살을 만들어 보고, 실제 13,214경기에서 한 번도 안 나온 플레이도 찾아보세요.</b> 수비수 번호를 누르거나 기록지의 플레이를 적으면, 몇 번 나왔는지 알려 줘요.</span></p>
+  </a>
+</main>
+<footer>
+  <p><a href="https://github.com/YUjinEDU/rain-delay"><span lang="en">The code is on GitHub, free to use</span><span lang="ko">코드는 GitHub에 있어요. 누구나 쓸 수 있어요</span></a></p>
+  <p><span lang="en">The results are real. The movement is our drawing.</span><span lang="ko">결과는 실제 기록이에요. 움직임은 저희가 그린 거예요.</span></p>
+  <p>The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".</p>
+</footer>
+</body>
+</html>

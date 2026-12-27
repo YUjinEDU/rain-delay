@@ -1,0 +1,9 @@
+{
+  "name": "retro-core",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./core.js",
+  "scripts": { "build": "node --no-warnings build.mjs", "test": "node --no-warnings --test" },
+  "engines": { "node": ">=24" }
+}

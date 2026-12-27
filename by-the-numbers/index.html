@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>By the Numbers · Rain Delay</title>
+<meta name="description" content="Every fielder in baseball has a number, and 6-4-3 is a play. Here the numbers play it, and you make the next one.">
+<link rel="preload" href="fonts/NationalPark.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="main.js">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M20 4C12 7 8 13 8 20a8 8 0 1 0 8-7c-4 0-8 3-8 7' fill='none' stroke='%2316233f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<!-- The words are in strings.js. data-t names them: "key" for the text, "key:attribute" for an attribute. -->
+<main>
+  <nav data-t="pages:aria-label">
+    <a href="../" data-t="home"></a><a href="../lights-out/" data-t="lights"></a><a href="../hats-off/" data-t="hats"></a><a href="https://github.com/YUjinEDU/rain-delay">GitHub</a>
+    <button id="lang" type="button"></button>
+  </nav>
+  <header>
+    <h1 data-t="name"></h1>
+    <p><b data-t="lead"></b> <span id="about"></span></p>
+  </header>
+  <div class="stage">
+    <svg id="field" aria-hidden="true"></svg>
+    <div id="keys" role="group" data-t="fielders:aria-label"></div>
+    <button id="names" type="button" hidden></button>
+    <a id="back" href="../lights-out/" data-t="back" hidden></a>
+    <p class="note" data-t="note"></p>
+  </div>
+
+  <section class="score" data-t="play:aria-label">
+    <p id="prompt" role="status"></p>
+    <form id="form">
+      <label class="aside" for="code" data-t="type"></label>
+      <span id="lit" aria-hidden="true"></span>
+      <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" enterkeyhint="go" data-t="example:placeholder">
+    </form>
+    <p id="words" aria-live="polite"></p>
+    <p id="odds"></p>
+    <p class="take" id="take"><button id="link" type="button" data-t="link"></button><button id="save" type="button" data-t="save"></button><button id="tag" type="button" data-t="tag"></button></p>
+  </section>
+
+  <section class="real" aria-labelledby="real">
+    <h2 id="real" data-t="real"></h2>
+    <ul id="plays"></ul>
+  </section>
+
+  <footer>
+    <p class="note" aria-hidden="true" data-t="note"></p>
+    <p id="counted"></p>
+    <p lang="en">The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".</p>
+  </footer>
+</main>
+<noscript>This page draws with JavaScript. 이 페이지는 JavaScript로 그려요.</noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

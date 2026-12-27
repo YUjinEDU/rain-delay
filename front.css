@@ -1,0 +1,44 @@
+@font-face { font-family: Jost; src: url(lights-out/fonts/jost.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Do Hyeon'; src: url(lights-out/fonts/dohyeon.woff2) format('woff2'); font-display: swap; unicode-range: U+AC00-D7A3; }
+@font-face { font-family: 'Korean Text'; src: url(lights-out/fonts/korean-400.woff2) format('woff2'); font-weight: 100 499; font-display: swap; unicode-range: U+AC00-D7A3; }
+@font-face { font-family: 'Korean Text'; src: url(lights-out/fonts/korean-600.woff2) format('woff2'); font-weight: 500 900; font-display: swap; unicode-range: U+AC00-D7A3; }
+
+/* The sky is the page. Ink for words, yellow for the one umbrella, and for the card you are about to open. */
+:root { --sky: #a9bcc4; --ink: #13233b; --yellow: #ffd400; --gap: clamp(1.25rem, 3vw, 2.75rem); }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--sky); color: var(--ink); font: 400 1.125rem/1.45 Jost, Futura, 'Century Gothic', sans-serif; -webkit-text-size-adjust: 100%; }
+html[lang=ko] { font-family: 'Korean Text', Jost, sans-serif; word-break: keep-all; }
+html[lang=ko] :is(h1, h2) { font-family: 'Do Hyeon', Jost, sans-serif; font-weight: 400; }
+html[lang=en] :is(span, picture)[lang=ko], html[lang=ko] :is(span, picture)[lang=en] { display: none; }
+a { color: inherit; text-underline-offset: .2em; }
+b { font-weight: 600; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+header { position: relative; overflow: hidden; padding: clamp(1.25rem, 3.4vw, 3rem) var(--gap) clamp(9.5rem, 17vw, 15rem); }
+h1 { font-weight: 700; font-size: clamp(3.4rem, 10.5vw, 8.5rem); line-height: .95; letter-spacing: -.035em; }
+html[lang=ko] h1 { letter-spacing: -.02em; }
+header p { max-width: 27em; margin-top: 1rem; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.35; text-wrap: pretty; }
+header > :is(h1, p, #lang) { position: relative; z-index: 2; }
+#lang { float: right; padding: .5rem 0; font-size: 1rem; }
+header svg { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(9rem, 16.2vw, 16rem); }
+header #rain { inset: 0; height: 100%; overflow: hidden; }
+#rain rect { opacity: .5; animation: fall .9s linear infinite; }
+@keyframes fall { from { transform: translate(29.03px, -116.44px); } to { transform: none; } } /* one tile of the pattern, along its own slope */
+
+main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); max-width: 90rem; margin: 0 auto; padding: var(--gap); }
+main a { text-decoration: none; }
+main picture, main img { display: block; }
+main img { width: 100%; height: auto; aspect-ratio: 390 / 560; object-fit: cover; }
+main picture { transition: box-shadow .15s; }
+main a:is(:hover, :focus-visible) picture { box-shadow: 0 0 0 8px var(--yellow); }
+h2 { margin: 1rem 0 .3rem; font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.15; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .18em; }
+footer { max-width: 90rem; margin: 0 auto; padding: 0 var(--gap) 2rem; font-size: .95rem; }
+footer p + p { margin-top: .4rem; }
+footer a { font-weight: 600; font-size: 1.125rem; }
+
+@media (max-width: 700px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  main img { aspect-ratio: 1; object-position: 50% var(--from, 0); }
+  main a:nth-child(1) img { --from: 100%; } main a:nth-child(2) img { --from: 55%; }
+}
+@media (prefers-reduced-motion) { #rain rect { animation: none; } main picture { transition: none; } }
