@@ -162,6 +162,25 @@ export class Scene {
     return { xy: [gx + mix(a.xy[0] - pa[0], b.xy[0] - pb[0], u), gy - up], ground, flying: u < 1 };
   }
 
+  /**
+   * The bat as a stick in space. turn: degrees around the batter, -90 toward the catcher, 0 over the plate, 90 toward the pitcher; it only
+   * ever grows, because a right-handed swing goes that way round. lift: degrees above level.
+   */
+  batAt(b, t) {
+    const { x, y, size } = b.by.drawn(Math.min(t, b.drop)), s = Math.min(t, b.drop) - b.swing, RAD = Math.PI / 180, down = this.cam.pitch * RAD;
+    let turn = -140, lift = 68, hand = [-0.27, 0.58];
+    if (b.swing !== Infinity) {
+      const load = EASE.both(clamp((s + 0.35) / 0.3)), hit = clamp(s / 0.14), on = clamp((s - 0.14) / 0.28);      // it meets the ball 0.14 s after it starts
+      turn = mix(mix(-140, -160, load), 0, EASE.in(hit)) + 165 * EASE.out(on);
+      lift = mix(mix(68, 42, load), 0, EASE.out(clamp(hit * 1.3))) + 38 * on;
+      hand = [mix(-0.27, 0.16, hit) - 0.3 * EASE.both(on), mix(0.58, 0.46, hit) + 0.12 * on];
+    }
+    let v = [Math.cos(lift * RAD) * Math.cos(turn * RAD), Math.cos(lift * RAD) * Math.sin(turn * RAD) * Math.sin(down) + Math.sin(lift * RAD) * Math.cos(down)];
+    let at = [x + hand[0] * size, y - hand[1] * size];
+    if (t > b.drop) { const u = clamp((t - b.drop) / 0.3); at = [at[0], mix(at[1], y + 8, EASE.in(u))]; v = [mix(v[0], -0.86, u), mix(v[1], 0.3, u)]; }
+    return { hand: at, tip: [at[0] + v[0] * size * 0.84, at[1] - v[1] * size * 0.84], size };
+  }
+
   /** All strokes at time t, always the same ones in the same order: { id, d, width, opacity }. */
   frame(t) {
     const out = [], cam = this.cam, ball = this.ballAt(t), n = v => v.toFixed(1);
@@ -184,13 +203,8 @@ export class Scene {
       out.push({ id: 'dust' + i, d: [[-1, -0.1], [-0.7, -0.5], [0.7, -0.5], [1, -0.1]].map(([a, b]) => `M${n(x + a * k * e)} ${n(y + b * k * e)}L${n(x + a * k * (e + 0.35 * (1 - u)))} ${n(y + b * k * (e + 0.35 * (1 - u)))}`).join(''), width: 3.5, opacity: u > 0 && u < 1 ? 0.55 * (1 - u) : 0 });
     }
     for (const b of this.bats) {
-      const holder = b.by.drawn(t), dropped = t > b.drop, at = dropped ? b.by.drawn(b.drop) : holder;
-      const swing = clamp((t - b.swing) / 0.16), after = clamp((t - b.swing - 0.16) / 0.25);
-      let angle = b.swing === Infinity ? 122 : mix(mix(122, 146, clamp((t - b.swing + 0.35) / 0.3)), -8, EASE.in(swing)) - 100 * EASE.out(after);
-      let [hx, hy] = [at.x + at.size * mix(-0.27, 0.2, swing), at.y - at.size * 0.58];
-      if (dropped) { const u = clamp((t - b.drop) / 0.3); hy = mix(hy, at.y + 8, EASE.in(u)); angle = mix(angle, angle > -60 ? 22 : -204, u); }
-      const a = angle * Math.PI / 180, len = at.size * 0.82;
-      out.push({ id: 'bat', d: `M${n(hx)} ${n(hy)}L${n(hx + Math.cos(a) * len)} ${n(hy - Math.sin(a) * len * 0.92)}`, width: at.size * 0.09, opacity: mix(1, 0.35, clamp((t - b.drop - 0.3) / 0.6)) });
+      const { hand: [hx, hy], tip: [tx, ty], size } = this.batAt(b, t);
+      out.push({ id: 'bat', d: `M${n(hx)} ${n(hy)}L${n(tx)} ${n(ty)}`, width: size * 0.09, opacity: mix(1, 0.35, clamp((t - b.drop - 0.3) / 0.6)) });
     }
     for (const [id, p, d] of drawn) {
       const f = current(p.fades, t);
