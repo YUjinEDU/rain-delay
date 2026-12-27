@@ -6,7 +6,7 @@ field with its lights on. When a batter reaches base, the lights go out. Two fie
 It opens with a question ("How many will still be lit at the end?"), runs for about 90 seconds, and leaves a wall on which every field can be opened.
 1988 and 2012 are there too. **Tonight** shows the games being played now.
 
-No framework, no build step, no dependencies. Serve the repository root and open it: `python3 -m http.server`, then <http://localhost:8000/>.
+No framework, no build step, no dependencies. Serve the repository root and open it: `python3 -m http.server`, then <http://localhost:8000/lights-out/>.
 `?year=1988&at=60&guess=20` starts a season a minute in, without the opening. `?lang=ko` is Korean.
 
 ## How it works
