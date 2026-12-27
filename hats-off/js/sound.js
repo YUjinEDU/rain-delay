@@ -5,7 +5,7 @@ import { hash, clamp } from './inks.js';
 // American Morse, the code of the land lines (table: https://en.wikipedia.org/wiki/American_Morse_code). A space is the gap inside a letter.
 export const MORSE = { A: '.-', B: '-...', C: '.. .', D: '-..', E: '.', F: '.-.', H: '....', K: '-.-', L: '=', M: '--', O: '. .', R: '. ..', S: '...', T: '-', W: '.--', X: '.-..' };
 
-let ctx, out, hum, hush, noise, done = 0, timer = 0;
+let ctx, out, hum, hush, noise, shower, soft = false, wet = false, done = 0, timer = 0;
 
 export function start(clock, schedule) {
   if (!ctx) {
@@ -22,17 +22,45 @@ export function start(clock, schedule) {
       lfo.frequency.value = f / 2600; depth.gain.value = f * .18; lfo.connect(depth).connect(band.frequency); src.connect(band).connect(v).connect(hum); src.start(); lfo.start();
     }
   }
-  ctx.resume(); done = clock(); clearInterval(timer);
+  mix(soft, wet); ctx.resume(); done = clock(); clearInterval(timer);
   timer = setInterval(() => ahead(clock(), schedule), 200);
 }
-export function stop() { clearInterval(timer); ctx?.close(); ctx = null; } // closing drops whatever was still planned
+// quiet: the street a step further away, for a page that stays on all day. rain: a shower over it, past the limiter, so that a cheer does not push it down.
+export function mix(quiet, rain) {
+  soft = quiet; wet = rain;
+  if (!ctx) return;
+  out.gain.setTargetAtTime(soft ? .4 : .8, ctx.currentTime, .3);
+  if (wet && !shower) {
+    const src = ctx.createBufferSource(), low = ctx.createBiquadFilter(); src.buffer = rainfall(); src.loop = true; low.type = 'highpass'; low.frequency.value = 220;
+    shower = ctx.createGain(); shower.gain.value = 0; src.connect(low).connect(shower).connect(ctx.destination); src.start();
+  }
+  shower?.gain.setTargetAtTime(wet ? .3 : 0, ctx.currentTime, .8);
+}
+// Sixteen seconds of rain that end where they began: a steady hiss, and drops on hats and stones over it, different in each ear.
+function rainfall() {
+  const rate = ctx.sampleRate, n = rate * 16, b = ctx.createBuffer(2, n, rate);
+  for (const ear of [0, 1]) {
+    const d = b.getChannelData(ear); let x = 0, y = 0, z = 0;
+    for (let i = -9000; i < n; i++) { // the filter runs in on the end of the loop
+      const w = hash((i + n) % n, 60 + ear) * 2 - 1;
+      x = .99765 * x + w * .099046; y = .963 * y + w * .2965164; z = .57 * z + w * 1.0526913; // white noise to pink: Paul Kellet, https://www.firstpr.com.au/dsp/pink-noise/
+      if (i >= 0) d[i] = (x + y + z + w * .1848) * .06;
+    }
+    for (let k = 0; k < 16 * 70; k++) {
+      const u = (seed) => hash(k * 2 + ear, seed), hat = u(62) < .2, f = hat ? 260 + u(63) * 400 : 1100 + u(63) * 4200, fade = rate * (hat ? .009 : .0035), v = .02 + .3 * u(64) ** 5, from = Math.floor(u(65) * n);
+      for (let i = 0; i < fade * 5; i++) d[(from + i) % n] += v * Math.exp(-i / fade) * Math.sin(i / rate * f * 6.283);
+    }
+  }
+  return b;
+}
+export function stop() { clearInterval(timer); ctx?.close(); ctx = shower = null; } // closing drops whatever was still planned
 
-// Plans the next second and a half. After a sleep it starts from now; it never plays what was missed.
+// Plans the next second and a half, or three seconds in a hidden tab, where a timer comes once a second. After a sleep it starts from now; it never plays what was missed.
 function ahead(now, schedule) {
-  const from = now - done > 3000 ? now : done, to = now + 1500, when = (x) => ctx.currentTime + Math.max(0, x - now) / 1000;
+  const from = now - done > 3000 ? now : done, to = now + (document.hidden ? 3000 : 1500), when = (x) => ctx.currentTime + Math.max(0, x - now) / 1000;
   const here = tune(now, schedule), u = here.beat.u ?? 0;
   hush = here.beat.type === 'play' && !told(here.beat, here.s) ? .35 : 1;            // the street holds its breath
-  hum.gain.setTargetAtTime(.16 * hush * (1 - .4 * u), ctx.currentTime, .25);
+  hum.gain.setTargetAtTime((soft ? .48 : .16) * hush * (1 - .4 * u), ctx.currentTime, .25);
   for (let x = from; x < to;) {
     const T = tune(x, schedule), { beat: b, game } = T, zero = x - T.s, p = game.plays[b.play];
     const cue = (ms, make) => { const t = zero + ms; if (t >= from && t < to && t >= x - T.s) make(when(t)); };

@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { makeSchedule, momentOf, tune, told, upNext } from '../js/clock.js';
 import { TEXT, stakes, result, firstWord, count, series, josa, waitingFor } from '../js/words.js';
-import { eventsAt, streetLayout, drawStill, drawWire } from '../js/street.js';
+import { eventsAt, streetLayout, drawStill, drawWire, drawRain } from '../js/street.js';
 import { boardAt, boardLayout, drawBoard, drawMoving } from '../js/board.js';
 
 globalThis.Path2D = class {}; // the poses are tested here, not the drawing
-const { poseOf, density, layout, lower } = await import('../js/crowd.js');
+const { poseOf, density, layout, lower, hasUmbrella, DOME_TOP } = await import('../js/crowd.js');
 const games = JSON.parse(readFileSync(new URL('../data/games.json', import.meta.url)));
 const schedule = makeSchedule(games), { en, ko } = TEXT;
 const noon = Date.UTC(2027, 0, 15, 12);
@@ -169,9 +169,24 @@ test('a window of any size can be drawn', () => {
   const game = schedule.games[0], beat = game.beats.find((b) => b.type === 'play'), shown = boardAt(beat, beat.tell, game.plays[beat.play], false);
   for (const [W, H, head, textTop] of [[1000, 100, 80, -40], [100, 100, 200, 210], [1, 1, 9, 9], [320, 180, 110, 60], [1440, 900, 70, 765]]) {
     const S = streetLayout(W, H, head, textTop), B = boardLayout(...S.board, en);
-    drawStill(g, S, '#fff', .9); drawWire(g, S, 5, .5, 1, false); drawBoard(g, B, game, shown, true); drawMoving(g, B, shown);
+    drawStill(g, S, '#fff', .9); drawWire(g, S, 5, .5, 1, false); drawBoard(g, B, game, shown, true); drawMoving(g, B, shown); drawRain(g, S, 5, textTop - 14, false);
     assert.ok(layout(W, S.top, textTop, S.phone).flat().every((p) => p.r > 0));
   }
+});
+
+test('rain: umbrellas go up on every screen, and none hides home plate', () => {
+  for (const [W, H, head, textTop] of [[1920, 1080, 40, 950], [1440, 900, 40, 780], [844, 390, 80, 300], [390, 844, 50, 640], [320, 568, 50, 400]]) {
+    const S = streetLayout(W, H, head, textTop), { board: [x, y, w, h], top, phone } = S, dry = layout(W, top, textTop - (phone ? 4 : 16), phone).flat().filter((p) => p.x > 0 && p.x < W && hasUmbrella(p, S));
+    const b = boardLayout(x, y, w, h, en); // b.hy: home plate
+    assert.ok(dry.length >= 2, `${dry.length} at ${W}x${H}`);
+    for (const p of dry) assert.ok(p.x + 3.3 * p.r < x || p.x - 3.3 * p.r > x + w || p.y - DOME_TOP * p.r > b.hy + b.d * b.q * .2, `${p.y}`);
+  }
+});
+
+test('rain ends where the words begin', () => {
+  let low = 0; const g = new Proxy({}, { set: () => true, get: (_, name) => (...a) => { if (name === 'lineTo' || name === 'moveTo') low = Math.max(low, a[1]); } });
+  for (let t = 0; t < 20; t += .1) drawRain(g, streetLayout(1440, 900, 40, 780), t, 766, false);
+  assert.ok(low > 700 && low <= 766.01, `${low}`);
 });
 
 test('whoever arrives sees hats lifted within half a minute, even when the game is quiet', () => {

@@ -32,10 +32,11 @@ main { grid-row: 3; padding-bottom: 8px; }
 #controls { position: absolute; z-index: 1; right: 28px; bottom: 12px; font-size: 14px; text-align: right; }
 #controls p { max-width: 15.5em; text-wrap: balance; margin-bottom: 2px; }
 #controls a { display: block; }
-#sound { font: inherit; color: var(--ink); background: var(--paper); border: 0; padding: 6px 14px; min-height: 32px; cursor: pointer; }
+#controls button { font: inherit; color: var(--ink); background: var(--paper); border: 0; padding: 6px 14px; min-height: 32px; cursor: pointer; margin-left: 6px; white-space: nowrap; }
+#controls button:hover { background: #fff; }
 
 footer { grid-row: 4; display: flex; flex-wrap: wrap; gap: 2px 24px; padding-bottom: 12px; font-size: 14px; }
-#credit { flex-basis: 100%; font-size: 12.5px; padding-right: 190px; }
+#credit { flex-basis: 100%; font-size: 12.5px; padding-right: 290px; }
 #links { font-size: 17px; }
 
 @media (max-width: 699px), (max-aspect-ratio: 105/100) {
@@ -52,7 +53,7 @@ footer { grid-row: 4; display: flex; flex-wrap: wrap; gap: 2px 24px; padding-bot
   #stakes { font-size: 14.5px; min-height: 2.7em; }
   #controls { grid-row: 4; position: relative; right: 0; bottom: 0; padding: 0 14px 7px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; text-align: left; }
   #controls p { max-width: none; margin: 0; }
-  #sound { min-height: 44px; white-space: nowrap; }
+  #controls button { min-height: 44px; margin: 0; }
   footer { grid-row: 5; font-size: 13px; gap: 3px 16px; }
   #credit { font-size: 11.5px; line-height: 1.3; padding: 0; }
   #links { font-size: 15px; flex-basis: 100%; }
@@ -66,3 +67,30 @@ footer { grid-row: 4; display: flex; flex-wrap: wrap; gap: 2px 24px; padding-bot
   footer { font-size: 12px; line-height: 1.2; gap: 1px 14px; padding-bottom: 5px; } #credit { font-size: 10.5px; padding-right: 150px; }
   #controls { bottom: 5px; font-size: 12.5px; } #controls p { max-width: none; margin: 0; } #soon { display: none; } /* no room beside a long sentence */
 }
+
+/* Left on (js/main.js, stay): the street, the board and the last words. */
+body:not(.on) :is(#tap, #rain, #full, #leave), body.on :is(h1, #scene, #replay, #lang, footer > :not(#credit), #stay, #controls p:not(#tap)), :root:fullscreen #full, [hidden], #tap:empty { display: none !important; }
+body.on { --low: 26px; height: 100vh; height: 100svh; min-height: 0; overflow: hidden; } /* --low: room for the credit, which comes and goes with the buttons */
+body.on.idle { cursor: none; }
+body.on :is(#controls, footer) { transition: opacity .4s; }
+body.on.idle :is(#controls:not(:has(:focus-visible)), footer) { opacity: 0; pointer-events: none; transition-duration: 1.5s; }
+body.on #place { margin: 0; font-size: min(24px, 4.2vw); }
+body.on #series { right: 28px; font-size: min(20px, 3.4vw); }
+body.on main { padding-bottom: var(--low); }
+body.on #controls { bottom: var(--low); }
+body.on footer { position: absolute; bottom: 5px; left: 0; right: 0; padding-bottom: 0; }
+body.on #credit { padding: 0; font-size: 11px; line-height: 1.2; }
+#tap { width: max-content; max-width: none !important; margin: 0 0 6px auto !important; padding: 4px 10px; background: var(--ink); font-size: 16px; }
+body.on #call { font-size: calc(clamp(30px, 3.3vw, 84px) * var(--cut)); }
+body.on #stakes { font-size: clamp(15px, 1.35vw, 34px); }
+@media (max-width: 699px), (max-aspect-ratio: 105/100) {
+  body.on { --low: 58px; }
+  body.on header { min-height: 0; }
+  body.on #series { font-size: 14px; }
+  body.on main { padding-bottom: calc(var(--low) + 84px); }
+  body.on #controls { position: absolute; left: 0; right: 0; flex-wrap: wrap; justify-content: flex-start; gap: 6px; padding: 0 14px; }
+  #tap { width: 100%; margin: 0 !important; padding: 0; font-size: 14px; }
+}
+@media (max-width: 389px) { body.on { --low: 72px; } body.on #controls button { padding: 6px; } } /* four buttons in one row */
+@media (max-width: 389px) and (max-height: 620px) { body.on #stakes { display: none; } } /* a very small phone: the sky needs the room, and the board says the same */
+@media (max-height: 520px) and (min-width: 700px) and (min-aspect-ratio: 105/100), (max-width: 1150px) and (min-aspect-ratio: 105/100) { body.on { --low: 36px; } body.on #controls { background: var(--ink); padding-left: 14px; } }

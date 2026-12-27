@@ -97,6 +97,19 @@ function bird(g, x, y, s, side, flap, peck) {
   g.restore();
 }
 
+// Rain, in the ink of the paper, so that it cannot be seen before the board; the score and the count are left out altogether. bottom: where the words begin.
+export function drawRain(g, L, t, bottom, still) {
+  const long = Math.max(14, bottom * .045), n = bottom > 0 ? Math.round(L.W * bottom / 13000) : 0;
+  const [x, y, w, h] = L.board;
+  g.save(); g.beginPath(); g.rect(0, 0, L.W, L.H); g.rect(x, y, w, h * .25); g.clip('evenodd');
+  g.strokeStyle = PAPER; g.lineWidth = L.phone ? 1 : 1.6; g.beginPath();
+  for (let i = 0; i < n; i++) {
+    const fall = (still ? 0 : t * (.9 + hash(i, 80) * .7)) + hash(i, 81), turn = Math.floor(fall), y = (fall - turn) * (bottom + long) - long, x = hash(i, turn) * (L.W + bottom * .2) - y * .2, end = Math.min(long, bottom - y);
+    g.moveTo(x, y); g.lineTo(x - end * .2, y + end);
+  }
+  g.stroke(); g.restore();
+}
+
 // A streetcar crosses the end of the side street. Only where there is a side street.
 export function drawCar(g, L, t) {
   if (L.phone) return;

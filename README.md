@@ -17,10 +17,17 @@
 </tr>
 </table>
 
+## Leave it on
+
+<a href="https://yujinedu.github.io/rain-delay/hats-off/#on"><img src="media/rain.gif" alt="The street in the rain: umbrellas in the crowd, the World Series on the board" width="100%"></a>
+
+**[Put the street on a screen and leave it there](https://yujinedu.github.io/rain-delay/hats-off/#on)**: full screen, rain on the roofs, the murmur of the crowd. The World Series of 1910 to 1920 goes by
+pitch by pitch, for sixteen hours before it starts again, and the screen stays awake. Everybody who has it on sees the same pitch at the same moment. One button turns the rain off.
+
 ## What is real
 
 The results are real: every out, hit, walk, error, pitch count and score comes from [Retrosheet](https://www.retrosheet.org), or, for Tonight, from MLB's public schedule.
-**The movement is our drawing.** A scoresheet says who caught the ball. It does not say how fast it flew.
+**The movement is our drawing.** A scoresheet says who caught the ball. It does not say how fast it flew. The rain is ours too.
 
 ## Run it
 

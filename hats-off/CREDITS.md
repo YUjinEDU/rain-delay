@@ -22,7 +22,7 @@ with `core/`. Player names are left out.
 
 ## What is ours, not history
 
-Hats in the air, men turning away, the birds, the newsboy, the boy on a pair of shoulders, the street itself and its houses. We found no source for
+The rain and the umbrellas, hats in the air, men turning away, the birds, the newsboy, the boy on a pair of shoulders, the street itself and its houses. We found no source for
 thrown hats. The crowd stands in the home team's city, which is our rule: we do not know that every one of these cities had such a board on that day.
 The colours are not a claim about any real board. No photograph was copied or traced.
 
@@ -39,4 +39,5 @@ All four are reduced to the letters the page needs with fontTools.
 
 ## Sound
 
-Made in `js/sound.js` from noise and simple tones. No recordings.
+Made in `js/sound.js` from noise and simple tones. No recordings. The rain is pink noise with single drops over it; the filter that makes the noise pink is Paul Kellet's,
+<https://www.firstpr.com.au/dsp/pink-noise/>.

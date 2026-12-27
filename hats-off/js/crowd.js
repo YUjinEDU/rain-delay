@@ -61,6 +61,17 @@ export function density({ game, beat, s }) {
   return mix(game.full[Math.max(0, beat.play - 1)], game.full[beat.play], ease(s / 3000));
 }
 
+// Umbrellas. Whoever holds one stands beside the board, or low enough before it to reach only its empty lower edge.
+const DOME = P('M-3.3 0C-3.1-3.1 3.1-3.1 3.3 0Q2.75-.75 2.2 0Q1.1-.85 0 0Q-1.1-.85-2.2 0Q-2.75-.75-3.3 0z'), RIBS = P('M0-2.32C-1.5-2.1-2.1-1.2-2.2 0M0-2.7V0M0-2.32C1.5-2.1 2.1-1.2 2.2 0');
+export const DOME_TOP = 4.6; // from the middle of the head to the tip, in head radii
+export const hasUmbrella = (p, { phone, board: [x, y, w, h] }) => (phone || p.near < 1) && hash(p.id, 50) < (phone ? .55 : .32) && (p.x + 3.4 * p.r < x || p.x - 3.4 * p.r > x + w || p.y - DOME_TOP * p.r > y + h * .965);
+export function umbrella(g, p, pose, open) {
+  const u = hash(p.id, 51), [cloth, rib] = u < .45 ? [INK, TEAL] : u < .8 ? [TEAL, INK] : [PAPER, INK];
+  g.save(); g.translate(p.x + pose.dx * p.r, p.y - pose.up * p.r); g.scale(p.r, p.r); g.rotate((p.slow - .5) * .3 + pose.tilt * .5); g.translate(0, -1.9 + pose.drop); g.scale(open, .4 + .6 * open);
+  g.fillStyle = cloth; g.fill(DOME); g.strokeStyle = rib; g.lineWidth = .09; g.stroke(RIBS);
+  g.restore();
+}
+
 const print = (g, path, dark, lit, d) => {
   if (lit) { g.fillStyle = lit; g.fill(path); g.translate(d, d * .3); }
   g.fillStyle = dark; g.fill(path);

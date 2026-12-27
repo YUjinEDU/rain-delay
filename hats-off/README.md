@@ -6,6 +6,17 @@ same moment. `#1912` in the address goes to the last half-inning of the 1912 fin
 
 Open it from the top of the repository: `npm start`, then <http://localhost:8000/hats-off/>.
 
+## Leave it on
+
+**Leave it on** (`#on` in the address) is for a second screen, a television or a quiet evening: full screen, rain, a soft crowd, and nothing to do.
+
+- A browser gives sound and full screen only after a press, so a page opened with `#on` waits for one, anywhere on the picture.
+- The buttons, and the line about Retrosheet, go away after three seconds without a touch. A movement of the mouse or a tap brings them back; a tap never presses a button that was not there. Escape gives the window back and the street stays on; **Leave**, or Escape again, ends it.
+- After the first press the screen stays awake where the browser allows it ([screen wake lock](https://developer.mozilla.org/docs/Web/API/Screen_Wake_Lock_API)). Where a browser gives no page the full screen, as on many iPhones, the street fills the page instead.
+- The cheers are half as loud, so that a home run at midnight does not wake the house, and the murmur is a little stronger, so that the rain does not cover it. Rain and sound can each be turned off.
+- It draws 30 pictures a second instead of 60, because it may run all day.
+- In a hidden tab the picture stops and the sound goes on. We left Chrome hidden for eleven minutes: no sound came late.
+
 ## How it works
 
 | File | What it does |
@@ -27,6 +38,7 @@ The picture depends on the clock alone. The part that rarely changes is drawn on
   the light follows the innings, not a clock. An important pitch takes longer than a dull one.
 - **The crowd is for the home city, whoever wins.** Choosing the winner's city would give the ending away. How loud the street gets comes from how far
   a play moves the chance to win. That number is a rough tool, so the page never shows it.
+- **The rain is a button, not a weather report.** It falls when you ask for it, on every game alike. People under an umbrella keep their hats on.
 - When you arrive, the people nearest turn round and lift their hats to you. That is a greeting, not news: a hat leaves a hand only when the game gives a reason.
 - The line about the series counts only the games before this one, for the same reason.
 
@@ -45,7 +57,8 @@ dark shape and at most one lit shape, with one hard edge between them. No outlin
 | Red | the home team, in every city |
 | Light | the sky, and everything the sun reaches. It turns from pale to amber to dusk during the game |
 
-The score and the count must stay readable at the best moments: no hat flies higher than second base.
+The score and the count must stay readable at the best moments: no hat flies higher than second base, nobody opens an umbrella in front of home plate,
+and the rain leaves out the strip of the board that holds the score.
 
 ## Change something
 
@@ -69,5 +82,5 @@ The score and the count must stay readable at the best moments: no hat flies hig
 ## Checks
 
 `npm test`, in this folder or at the top of the repository. The tests walk through the whole 16 hours: something must happen at least every 3 seconds, no
-sentence may tell a result early, the hats must stay off the score, and the fonts must hold every letter. Without the event files, the one test that rebuilds
+sentence may tell a result early, the hats and the umbrellas must stay off the score, and the fonts must hold every letter. Without the event files, the one test that rebuilds
 `data/games.json` is skipped and says so.
