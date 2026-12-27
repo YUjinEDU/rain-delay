@@ -195,14 +195,16 @@ export function makeShow(season, w, h, T) {
     const [x0, y0] = whole.at.get(i), size = big(i, Math.min(110, h * 0.2));
     let best = [x0, y0, size], far = Infinity;
     for (let y = size / 2 + 3; y < h - size / 2 - 27; y += 4) for (let x = 0; x < w; x += 4) {
-      const d = Math.hypot(x - x0, y - y0), box = frontBox(sides[i], [x, y, size], T);
-      if (d < far && box[0] >= 0 && box[2] <= w && !stand.some(b => meets(b, box))) { far = d; best = [x, y, size]; }
+      const d = Math.hypot(x - x0, y - y0);
+      if (d >= far) continue; // before the box: there are tens of thousands of places to try
+      const box = frontBox(sides[i], [x, y, size], T);
+      if (box[0] >= 0 && box[2] <= w && !stand.some(b => meets(b, box))) { far = d; best = [x, y, size]; }
     }
     put(i, best);
   }
   // The tour: tiny ones that got far, whose picture and hint touch none of the labelled ones.
-  home.tour = sides.filter(s => s.out && s.out < 22 && !stand.some(b => meets(b, hintBox(s, whole.at.get(s.i), w, h, T))))
-    .sort((a, b) => b.out - a.out).slice(0, 12).map(s => s.i);
+  const clear = s => { const box = hintBox(s, whole.at.get(s.i), w, h, T); return !stand.some(b => meets(b, box)); };
+  home.tour = sides.filter(s => s.out && s.out < 22 && clear(s)).sort((a, b) => b.out - a.out).slice(0, 12).map(s => s.i);
   add({ kind: 'end', batter: LAST, layout: home, move: 1.8, lasts: 1.8 });
 
   const order = [...darkAt].sort((a, b) => a - b);

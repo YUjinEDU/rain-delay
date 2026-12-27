@@ -162,7 +162,7 @@ function drawWall(act, since, before, m) {
       [x, y, size] = camera(x, y, size);
       if (x < -size || x > width + size || y < -size || y > height + size) continue;
     }
-    const moving = m < 1 || !!camera, ago = time - show.darkAt[i];
+    const moving = m < 1 || (!!camera && since > act.pullFrom), ago = time - show.darkAt[i];
     seen.push([i, x, y, size]);
     if (ago >= 0) { darkField(ctx, ending(s), x, y, size, ago, moving); if (size > 170 && !camera) label(ctx, s, x, y, size); continue; }
 

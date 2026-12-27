@@ -11,6 +11,7 @@ const SPOTS = [, [0, 25], [0, -9], [25, 34], [13, 47], [-25, 34], [-13, 47], [-4
 
 const INK = '#13233b', BALL = '#ffffff';
 export const CREAM = '#f7ecd2', BATTER = '#ffd400', NIGHT = '#1c3150';
+const FIELDER = '#2b4d86';
 const LIT = { stands: '#5277ad', grass: '#4f9e58', mown: '#5cab62', clay: '#dc9f6b', line: CREAM, panel: '#2f6b45', done: CREAM, lamp: CREAM, tiny: '#57ab60' };
 const DARK = { stands: '#21395c', grass: '#294a68', mown: '#2b4d6c', clay: '#3a5978', line: '#4c6b89', panel: '#223f5c', done: '#6f8ba6', lamp: '#30496b', tiny: '#2f5274' };
 const CROWD = ['#c9d7ee', '#e8b49c', '#9db9e0', '#34507f'];
@@ -194,11 +195,29 @@ export function pose(p, k) {
   return out;
 }
 
+const standing = new Map();
+/** The fielders a play leaves where they are, stamped from a cached picture: with a hundred fields on the wall they are a thousand people. */
+function stampStanding(ctx, x, y, h, moved, r) {
+  const key = `${h} ${r} ${Object.keys(moved)}`;
+  let picture = standing.get(key);
+  if (!picture) {
+    if (standing.size > 80) standing.clear();
+    picture = Object.assign(document.createElement('canvas'), { width: Math.ceil(h * CELL.w / CELL.h), height: Math.ceil(h) });
+    const c = picture.getContext('2d');
+    enter(c, 0, 0, h);
+    for (let i = 1; i <= 9; i++) if (!moved[i]) player(c, ...SPOTS[i], FIELDER, r);
+    standing.set(key, picture);
+  }
+  ctx.drawImage(picture, Math.round(x), Math.round(y));
+}
+
 /** Draw the people and the ball. Small fields get only the batter and the ball. `trace` draws the ball's path instead of moving it. */
 export function drawPlay(ctx, x, y, h, p, k, trace = false) {
   const s = pose(p, trace ? 1 : k), dpr = ctx.canvas.dpr || 1, px = h / dpr, u = CELL.h / px; // u: field units per CSS pixel
+  const stamped = h <= 300, r9 = px > 90 ? 2.6 : 2.2;
+  if (px > 50 && stamped) stampStanding(ctx, x, y, h, s.moved, r9);
   enter(ctx, x, y, h);
-  if (px > 50) for (let i = 1; i <= 9; i++) player(ctx, ...(s.moved[i] ?? SPOTS[i]), '#2b4d86', px > 90 ? 2.6 : 2.2);
+  if (px > 50) for (let i = 1; i <= 9; i++) if (s.moved[i] || !stamped) player(ctx, ...(s.moved[i] ?? SPOTS[i]), FIELDER, r9);
   if (trace && p.stops) {
     ctx.strokeStyle = BALL; ctx.lineWidth = Math.max(0.8, u); ctx.beginPath(); ctx.moveTo(0, 0);
     for (const [sx, sy] of p.stops) ctx.lineTo(sx, -sy);
@@ -216,7 +235,7 @@ export function drawGathering(ctx, x, y, h, k) {
   enter(ctx, x, y, h);
   for (let i = 1; i <= 9; i++) {
     const a = i * 2.4, ring = i < 3 ? 2.6 : 8;
-    player(ctx, ...toward(SPOTS[i], [Math.cos(a) * ring, 25 + Math.sin(a) * ring], k), '#2b4d86', 2.6);
+    player(ctx, ...toward(SPOTS[i], [Math.cos(a) * ring, 25 + Math.sin(a) * ring], k), FIELDER, 2.6);
   }
   ctx.restore();
 }
@@ -224,10 +243,10 @@ export function drawGathering(ctx, x, y, h, k) {
 const STEPS = 48;
 /** Set the colour for a run of ballSpecks. */
 export function startSpecks(ctx) { ctx.fillStyle = BALL; }
-/** On a field too small for people the ball is a white speck. Its path is worked out once per play and kept. */
+/** On a field too small for people the ball is a white speck. Each step of its path is worked out once per play and kept. */
 export function ballSpeck(ctx, x, y, h, p, k) {
-  const path = p.path ??= Array.from({ length: STEPS + 1 }, (_, i) => pose(p, i / STEPS).ball);
-  const [bx, by] = path[Math.round(k * STEPS)], u = h / CELL.h, size = Math.max(5 * u, 1.3 * (ctx.canvas.dpr || 1));
+  const n = Math.round(k * STEPS), path = p.path ??= [];
+  const [bx, by] = path[n] ??= pose(p, n / STEPS).ball, u = h / CELL.h, size = Math.max(5 * u, 1.3 * (ctx.canvas.dpr || 1));
   ctx.fillRect(x + (HOME.x + bx) * u - size / 2, y + (HOME.y - by) * u - size / 2, size, size);
 }
 

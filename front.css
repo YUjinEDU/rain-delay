@@ -31,7 +31,8 @@ main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var
 main a { text-decoration: none; }
 main picture, main img { display: block; }
 main img { width: 100%; height: auto; aspect-ratio: 390 / 560; object-fit: cover; }
-main picture { transition: box-shadow .15s; }
+main video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+main picture { position: relative; transition: box-shadow .15s; }
 main a:is(:hover, :focus-visible) picture { box-shadow: 0 0 0 8px var(--yellow); }
 h2 { margin: 1rem 0 .3rem; font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.15; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .18em; }
 footer { max-width: 90rem; margin: 0 auto; padding: 0 var(--gap) 2rem; font-size: .95rem; }
@@ -40,7 +41,8 @@ footer a { font-weight: 600; font-size: 1.125rem; }
 
 @media (max-width: 700px) {
   main { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
-  main img { aspect-ratio: 1; object-position: 50% var(--from, 0); }
-  main a:nth-child(1) img { --from: 100%; } main a:nth-child(2) img { --from: 55%; }
+  main img { aspect-ratio: 1; }
+  main :is(img, video) { object-position: 50% var(--from, 0); }
+  main a:nth-child(1) { --from: 100%; } main a:nth-child(2) { --from: 55%; }
 }
-@media (prefers-reduced-motion) { #rain rect { animation: none; } main picture { transition: none; } }
+@media (prefers-reduced-motion) { #rain rect { animation: none; } main picture { transition: none; } main video { display: none; } }

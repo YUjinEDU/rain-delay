@@ -3,21 +3,24 @@ import { drawField, drawLeftOn, clipLit, drawBacking, CELL, NIGHT, CREAM } from 
 
 export const calm = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') ?? { matches: false };
 export let width = 0, height = 0, dpr = 1, face = '';
-export function setView(w, h, d, font) { width = w; height = h; dpr = d; face = font; sprites.clear(); }
+export function setView(w, h, d, font) { width = w; height = h; dpr = d; face = font; forget(); }
 
 export const ease = k => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const sprites = new Map();
+let stored = 0; // pixels in all of them
+const forget = () => { sprites.clear(); stored = 0; };
 
-/** Fields up to 300 pixels are stamped from a cached picture; bigger ones are drawn fresh. x and y are the centre, in CSS pixels. */
+/** Fields are stamped from a cached picture; only those over 300 pixels that move are drawn fresh. x and y are the centre, in CSS pixels. */
 export function ground(c, x, y, size, lit, outs, moving) {
   const h = size * dpr, left = x * dpr - h * CELL.w / CELL.h / 2, top = y * dpr - h / 2;
-  if (h > 300) return drawField(c, left, top, h, lit, outs);
+  if (h > 300 && moving) return drawField(c, left, top, h, lit, outs);
   const step = moving ? 1.15 ** Math.ceil(Math.log(h) / Math.log(1.15)) : h, key = `${Math.round(step * 4)} ${lit} ${h > 40 ? outs : 0}`;
   let sprite = sprites.get(key);
   if (!sprite) {
-    if (sprites.size > 160) sprites.clear();
-    sprite = Object.assign(document.createElement('canvas'), { width: Math.ceil(step * CELL.w / CELL.h), height: Math.ceil(step) });
+    if (sprites.size > 160 || stored > 6 * width * height * dpr ** 2) forget(); // six walls of pixels
+    sprite = Object.assign(document.createElement('canvas'), { width: Math.ceil(step * CELL.w / CELL.h), height: Math.ceil(step * (h > 300 ? 1.02 : 1)) }); // under a big field its shadow shows, a little outside the cell
+    stored += sprite.width * sprite.height;
     drawField(sprite.getContext('2d'), 0, 0, step, lit, outs);
     sprites.set(key, sprite);
   }
