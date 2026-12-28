@@ -94,3 +94,4 @@ body.on #stakes { font-size: clamp(15px, 1.35vw, 34px); }
 @media (max-width: 389px) { body.on { --low: 72px; } body.on #controls button { padding: 6px; } } /* four buttons in one row */
 @media (max-width: 389px) and (max-height: 620px) { body.on #stakes { display: none; } } /* a very small phone: the sky needs the room, and the board says the same */
 @media (max-height: 520px) and (min-width: 700px) and (min-aspect-ratio: 105/100), (max-width: 1150px) and (min-aspect-ratio: 105/100) { body.on { --low: 36px; } body.on #controls { background: var(--ink); padding-left: 14px; } }
+.code svg { vertical-align: -.2em; }

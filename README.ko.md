@@ -17,6 +17,8 @@
 </tr>
 </table>
 
+직접 던지고 치고 싶다면 [야구 도장깨기](https://yujinedu.github.io/last-licks/)를 해 보세요. 40개 팀을 하나씩 이겨 나가는 한 이닝짜리 브라우저 게임입니다.
+
 ## 켜 두기
 
 <a href="https://yujinedu.github.io/rain-delay/hats-off/?lang=ko#on"><img src="media/rain.ko.gif" alt="비 오는 거리. 우산을 쓴 군중 앞 속보판에서 월드시리즈가 이어진다" width="100%"></a>

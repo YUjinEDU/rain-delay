@@ -133,3 +133,4 @@ code { font: inherit; font-weight: 600; background: #e6d6ae; padding: .1rem .45r
   .ended #controls { grid-column: 1 / -1; grid-row: 3; } .ended #controls button { flex: 1 1 auto; padding-inline: .6rem; white-space: normal; }
   .live #call { min-height: 1.4rem; font-size: 1rem; } .live #back { font-size: .95rem; }
 }
+.code svg { vertical-align: -.2em; }

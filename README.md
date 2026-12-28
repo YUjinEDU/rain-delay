@@ -17,6 +17,8 @@
 </tr>
 </table>
 
+Rather play yourself? [Last Licks](https://yujinedu.github.io/last-licks/) is one inning of baseball against 40 teams, in the browser.
+
 ## Leave it on
 
 <a href="https://yujinedu.github.io/rain-delay/hats-off/#on"><img src="media/rain.gif" alt="The street in the rain: umbrellas in the crowd, the World Series on the board" width="100%"></a>

@@ -37,7 +37,7 @@
      ffmpeg -i x.gif -vf "scale=2*iw:-1:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset veryslow -tune animation -crf 40 -g 300 -color_primaries bt709 -color_trc iec61966-2-1 -colorspace bt709 -movflags +faststart x.mp4 -->
 <body>
 <header>
-  <a id="lang" href="?lang=ko" lang="ko">한국어</a>
+  <nav><a id="lang" href="?lang=ko" lang="ko">한국어</a> <a href="https://github.com/YUjinEDU/rain-delay" aria-label="GitHub"><svg viewBox="0 0 16 16" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg></a></nav>
   <h1><span lang="en">Rain Delay</span><span lang="ko">야구 없는 날</span></h1>
   <p><span lang="en">For baseball fans, when there is no game. Here are three things to do. All of them are made from real games.</span>
     <span lang="ko">오늘은 경기가 없나요? 야구팬이 할 것 세 가지가 있어요. 모두 실제 경기 기록으로 만들었어요.</span></p>
@@ -81,6 +81,7 @@
       <span lang="ko"><b>병살을 만들어 보고, 실제 13,214경기에서 한 번도 안 나온 플레이도 찾아보세요.</b> 수비수 번호를 누르거나 기록지의 플레이를 적으면, 몇 번 나왔는지 알려 줘요.</span></p>
   </a>
 </main>
+<p id="game"><a href="https://yujinedu.github.io/last-licks/"><span lang="en">Rather play yourself? Last Licks: one inning against 40 teams</span><span lang="ko">직접 던지고 치고 싶다면: 야구 도장깨기, 딱 한 이닝짜리 게임</span></a></p>
 <footer>
   <p><a href="https://github.com/YUjinEDU/rain-delay"><span lang="en">The code is on GitHub, free to use</span><span lang="ko">코드는 GitHub에 있어요. 누구나 쓸 수 있어요</span></a></p>
   <p><span lang="en">The results are real. The movement is our drawing.</span><span lang="ko">결과는 실제 기록이에요. 움직임은 저희가 그린 거예요.</span></p>
